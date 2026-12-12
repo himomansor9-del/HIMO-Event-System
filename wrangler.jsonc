@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "himo-event-system-web",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-12",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  }
+}
