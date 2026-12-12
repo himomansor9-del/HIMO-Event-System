@@ -1,1 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HIMO Event System</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    body {
+      font-family: Arial, sans-serif;
+      background: #090909;
+      color: white;
+      min-height: 100vh;
+    }
+
+    header {
+      height: 75px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #292929;
+      background: #101010;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #ef3434;
+    }
+
+    .status {
+      color: #50dc83;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 65px auto;
+      padding: 20px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 55px 15px;
+    }
+
+    .tag {
+      color: #ff5252;
+      background: #291414;
+      display: inline-block;
+      padding: 9px 17px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 23px;
+    }
+
+    h1 {
+      font-size: clamp(35px, 7vw, 65px);
+      margin-bottom: 18px;
+    }
+
+    h1 span {
+      color: #ef3434;
+    }
+
+    .description {
+      color: #aaa;
+      font-size: 17px;
+      line-height: 1.9;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: #151515;
+      border: 1px solid #292929;
+      border-radius: 15px;
+      padding: 25px;
+      transition: .2s;
+    }
+
+    .card:hover {
+      border-color: #ef3434;
+      transform: translateY(-4px);
+    }
+
+    .card .icon {
+      font-size: 30px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #999;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .map-section {
+      margin-top: 35px;
+      padding: 35px 20px;
+      text-align: center;
+      background: #151515;
+      border: 1px solid #292929;
+      border-radius: 17px;
+    }
+
+    .map-section p {
+      color: #aaa;
+      margin: 12px 0 25px;
+    }
+
+    button {
+      border: none;
+      background: #e83232;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    button:hover {
+      background: #c51e1e;
+      transform: scale(1.03);
+    }
+
+    .secondary {
+      background: #292929;
+      margin-right: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #666;
+      border-top: 1px solid #292929;
+      margin-top: 60px;
+      font-size: 13px;
+    }
+
+    @media(max-width: 600px) {
+      header {
+        padding: 0 18px;
+      }
+      main {
+        margin-top: 25px;
+      }
+      .hero {
+        padding: 40px 5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">HIMO <span>EVENTS</span></div>
+    <div class="status">● النظام جاهز</div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="tag">منصة الأحداث الرسمية</div>
+
+      <h1>مرحباً بك في <span>HIMO</span></h1>
+
+      <p class="description">
+        منصتك الخاصة لإدارة الأحداث وتنظيم المشاركين
+        والدخول إلى تجارب Roblox.
+      </p>
+    </section>
+
+    <section class="cards">
+
+      <div class="card">
+        <div class="icon">📅</div>
+        <h3>الأحداث</h3>
+        <p>تابع الأحداث والفعاليات القادمة.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">👥</div>
+        <h3>المشاركون</h3>
+        <p>نظام مخصص لإدارة المشاركين.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎮</div>
+        <h3>Roblox</h3>
+        <p>الدخول إلى عالم الأحداث داخل Roblox.</p>
+      </div>
+
+    </section>
+
+    <section class="map-section">
+      <div class="icon">🌍</div>
+      <h2>عالم HIMO</h2>
+      <p>استعد للدخول إلى عالم الأحداث الخاص بنا.</p>
+
+      <button onclick="joinGame()">
+        دخول إلى الماب 🎮
+      </button>
+
+      <button class="secondary" onclick="showInfo()">
+        معلومات الموقع
+      </button>
+    </section>
+
+  </main>
+
+  <footer>
+    HIMO Event System © 2026
+    <br><br>
+    جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    function joinGame() {
+      alert("قريباً! سيتم ربط الموقع بماب Roblox.");
+    }
+
+    function showInfo() {
+      alert("HIMO Event System - الإصدار الأول");
+    }
+  </script>
+
+</body>
+</html>
